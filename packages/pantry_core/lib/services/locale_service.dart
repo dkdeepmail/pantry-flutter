@@ -10,6 +10,7 @@ import 'package:pantry_core/i18n/messages_es.i18n.dart' as es;
 import 'package:pantry_core/i18n/messages_fr.i18n.dart' as fr;
 import 'package:pantry_core/i18n/messages_he.i18n.dart' as he;
 import 'package:pantry_core/i18n/messages_nn.i18n.dart' as nn;
+import 'package:pantry_core/i18n/messages_ru.i18n.dart' as ru;
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 
@@ -21,6 +22,7 @@ const supportedLocales = [
   Locale('fr'),
   Locale('he'),
   Locale('nn'),
+  Locale('ru'),
 ];
 
 /// Native display name (endonym) for each supported language, shown in the
@@ -34,6 +36,7 @@ const languageNativeNames = <String, String>{
   'fr': 'Français',
   'he': 'עברית',
   'nn': 'Norsk (nynorsk)',
+  'ru': 'Русский',
 };
 
 /// Framework (Material/Cupertino) localizations delegates every form factor
@@ -149,6 +152,8 @@ class LocaleService extends ChangeNotifier {
         return he.MessagesHe();
       case 'nn':
         return nn.MessagesNn();
+      case 'ru':
+        return ru.MessagesRu();
       default:
         return Messages();
     }

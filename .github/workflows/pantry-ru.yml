@@ -1,0 +1,42 @@
+name: Pantry RU (ARM64 test APK)
+on:
+  workflow_dispatch:
+  push:
+    branches: [l10n/ru]
+permissions:
+  contents: read
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+      - run: make fdroid-apply
+      - run: flutter test test/services/locale_service_test.dart
+      # Without key.properties the upstream build uses an ephemeral debug
+      # signature. This artifact is for testing, not in-place updates.
+      - run: flutter build apk --release --flavor phone --split-per-abi --target-platform=android-arm64
+      - name: Verify the test APK
+        run: |
+          apk=$(find build/app/outputs/flutter-apk -name '*arm64-v8a*release.apk')
+          test -f "$apk"
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$signer" verify --verbose "$apk"
+          cp "$apk" Pantry-ru-arm64-test.apk
+          sha256sum Pantry-ru-arm64-test.apk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pantry-ru-arm64-test
+          path: |
+            Pantry-ru-arm64-test.apk
+            SHA256SUMS
+          if-no-files-found: error

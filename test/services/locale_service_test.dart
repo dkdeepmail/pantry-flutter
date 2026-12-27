@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/locale_service.dart';
 
 void main() {
@@ -36,6 +37,23 @@ void main() {
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null);
+  });
+
+  test('Russian is selectable and can be switched back to English', () async {
+    expect(supportedLocales.map((l) => l.languageCode), contains('ru'));
+    expect(languageNativeNames['ru'], 'Русский');
+    await locale.setLocale('ru');
+    expect(locale.effectiveLocale.languageCode, 'ru');
+    expect(m.common.save, 'Сохранить');
+    expect(m.common.selected(22), contains('22'));
+    final years = m.checklists.viewItem.relYearsAgo;
+    expect(years(1), '1 год назад');
+    expect(years(2), '2 года назад');
+    expect(years(5), '5 лет назад');
+    expect(years(11), '11 лет назад');
+    expect(years(21), '21 год назад');
+    await locale.setLocale('en');
+    expect(m.common.save, 'Save');
   });
 
   test('apply() does not bump the revision (no navigator teardown)', () {

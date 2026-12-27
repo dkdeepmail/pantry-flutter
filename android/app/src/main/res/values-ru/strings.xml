@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pantry</string>
+    <string name="widget_description">Показывает выбранные списки Pantry</string>
+    <string name="widget_empty">Списков пока нет.\nНажмите на шестерёнку, чтобы выбрать списки.</string>
+    <string name="widget_configure">Выбрать списки</string>
+    <string name="widget_checklist_description">Показывает пункты одного списка задач</string>
+    <string name="widget_checklist_empty">Пунктов пока нет.\nНажмите на шестерёнку, чтобы выбрать список.</string>
+    <string name="widget_done">Готово</string>
+    <string name="widget_toggle_item">Изменить отметку пункта</string>
+    <string name="widget_open_item">Открыть пункт</string>
+    <string name="widget_open_list">Открыть список</string>
+    <string name="widget_lock">Заблокировать или разблокировать</string>
+</resources>
